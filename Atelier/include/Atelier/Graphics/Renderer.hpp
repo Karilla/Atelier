@@ -1,3 +1,5 @@
+#pragma once
+
 #include <Atelier/OpenGL/VertexArrayBuffer.hpp>
 #include <Atelier/OpenGL/Shader.hpp>
 #include <Atelier/OpenGL/Texture.hpp>

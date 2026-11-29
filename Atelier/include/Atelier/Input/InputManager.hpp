@@ -1,3 +1,5 @@
+#pragma once
+
 #include <unordered_map>
 #include <string>
 #include <glm/gtc/type_ptr.hpp>
@@ -39,13 +41,13 @@ namespace Atelier::Input
 
         void update();
 
-        void setAction(std::string &name, int key);
+        void setAction(const std::string &name, int key);
 
-        bool isDown(std::string &action);
+        bool isDown(const std::string &action);
 
-        bool isUp(std::string &action);
+        bool isUp(const std::string &action);
 
-        bool hasBeenPressed(std::string &action);
+        bool hasBeenPressed(const std::string &action);
 
         glm::vec2 getMousePosition();
 
@@ -56,5 +58,7 @@ namespace Atelier::Input
         bool isMouseButtonDown(int key);
 
         bool isMouseButtonPressed(int key);
+
+        void removeAction(const std::string &actions);
     };
 }

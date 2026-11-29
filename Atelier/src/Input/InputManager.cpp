@@ -10,13 +10,13 @@ namespace Atelier::Input
     {
     }
 
-    bool InputManager::hasBeenPressed(std::string &action)
+    bool InputManager::hasBeenPressed(const std::string &action)
     {
         int key = m_actions[action];
         return m_current[key] && !m_previous[key];
     }
 
-    void InputManager::setAction(std::string &action, int key)
+    void InputManager::setAction(const std::string &action, int key)
     {
         m_actions[action] = key;
         m_current[m_actions[action]] = false;
@@ -61,12 +61,12 @@ namespace Atelier::Input
         m_currentMouse[key] = pressed;
     }
 
-    bool InputManager::isDown(std::string &action)
+    bool InputManager::isDown(const std::string &action)
     {
         return m_current[m_actions[action]];
     }
 
-    bool InputManager::isUp(std::string &action)
+    bool InputManager::isUp(const std::string &action)
     {
         return !m_current[m_actions[action]];
     }
@@ -94,5 +94,10 @@ namespace Atelier::Input
     bool InputManager::isMouseButtonPressed(int key)
     {
         return m_currentMouse[key] && !m_previousMouse[key];
+    }
+
+    void InputManager::removeAction(const std::string &actions)
+    {
+        m_actions.erase(actions);
     }
 }

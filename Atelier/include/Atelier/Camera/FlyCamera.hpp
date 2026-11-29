@@ -1,0 +1,34 @@
+#pragma once
+
+#include <Atelier/Graphics/Camera.hpp>
+#include <Atelier/Input/InputManager.hpp>
+
+namespace Atelier::Camera
+{
+    class FlyCamera
+    {
+        Atelier::Graphics::Camera m_camera;
+        // I do think its not that idiot to have it here because FlyController is made for debugging purpose
+        Atelier::Input::InputManager m_input;
+
+        float m_yaw;
+        float m_pitch;
+
+        glm::vec3 position;
+
+    private:
+        void processInput();
+
+    public:
+        FlyCamera(float fov, float aspectRatio);
+        ~FlyCamera();
+
+        FlyCamera(const FlyCamera &) = delete;
+        FlyCamera &operator=(const FlyCamera &) = delete;
+
+        Atelier::Graphics::Camera
+        getCamera();
+
+        void update();
+    };
+}
