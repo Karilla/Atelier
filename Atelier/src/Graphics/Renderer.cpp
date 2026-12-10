@@ -22,6 +22,11 @@ namespace Atelier::Graphics
         glDrawElements(GL_TRIANGLES, vao.getIndiceCount(), GL_UNSIGNED_INT, 0);
     }
 
+    void Renderer::draw(OpenGL::VertexArrayBuffer &vao, OpenGL::Shader &shader, OpenGL::Texture &texture, glm::mat4 model, Graphics::Camera &camera)
+    {
+        draw(vao, shader, texture, model, camera.getViewMatrix(), camera.getProjectionMatrix());
+    }
+
     void Renderer::draw(OpenGL::VertexArrayBuffer &vao, OpenGL::Shader &shader, OpenGL::Texture &texture)
     {
         texture.bind(0);

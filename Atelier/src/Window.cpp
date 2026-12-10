@@ -102,7 +102,7 @@ namespace Atelier
         m_onscroll = std::move(cb);
     }
 
-    void Window::setMouseButtonCallback(std::function<void(double, double)> cb)
+    void Window::setMouseButtonCallback(std::function<void(int, bool)> cb)
     {
         m_onmousebutton = std::move(cb);
     }
@@ -156,5 +156,18 @@ namespace Atelier
     GLFWwindow *Window::getWindowHandle()
     {
         return m_window;
+    }
+
+    void Window::setCursorLocked(bool locked)
+    {
+        glfwSetInputMode(m_window, GLFW_CURSOR, locked ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+
+        if (glfwRawMouseMotionSupported())
+            glfwSetInputMode(m_window, GLFW_RAW_MOUSE_MOTION, locked ? GLFW_TRUE : GLFW_FALSE);
+    }
+
+    double Window::getTime()
+    {
+        return glfwGetTime();
     }
 }

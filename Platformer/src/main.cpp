@@ -11,7 +11,7 @@ const unsigned int SCR_HEIGHT = 600;
 int main()
 {
 
-    Application app(SCR_WIDTH, SCR_HEIGHT, "Test");
+    Platformer::Application app(SCR_WIDTH, SCR_HEIGHT, "Test");
 
     app.run();
 

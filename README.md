@@ -32,7 +32,7 @@ Built with modern C++ (C++17) and OpenGL.
 ### Milestone 2 – Camera and input
 
 - [x] Input system (keyboard and mouse)
-- [ ] First-person camera
+- [x] First-person camera
 - [x] Window resizing (viewport and projection)
 
 **Demo:** moving freely around a scene made of cubes.

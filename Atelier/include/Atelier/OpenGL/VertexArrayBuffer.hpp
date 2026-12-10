@@ -21,6 +21,9 @@ namespace Atelier::OpenGL
         VertexArrayBuffer(const VertexArrayBuffer &) = delete;
         VertexArrayBuffer &operator=(const VertexArrayBuffer &) = delete;
 
+        VertexArrayBuffer(VertexArrayBuffer &&other) noexcept;
+        VertexArrayBuffer &operator=(VertexArrayBuffer &&other) noexcept;
+
         void addVertexLayout(VertexLayout layout, VertexBufferObject &vbo);
         void setIndexBuffer(ElementBufferObject &ebo);
 

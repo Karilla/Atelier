@@ -15,6 +15,9 @@ namespace Atelier::OpenGL
         VertexBufferObject(const VertexBufferObject &) = delete;
         VertexBufferObject &operator=(const VertexBufferObject &) = delete;
 
+        VertexBufferObject(VertexBufferObject &&other) noexcept;
+        VertexBufferObject &operator=(VertexBufferObject &&other) noexcept;
+
         void bind();
         void unbind();
 

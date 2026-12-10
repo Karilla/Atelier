@@ -41,7 +41,12 @@ namespace Atelier::Graphics
 
         void setPosition(glm::vec3 position);
 
+        glm::vec3 getFront();
+        glm::vec3 getRight();
+
         glm::mat4 getViewMatrix();
         glm::mat4 getProjectionMatrix();
+
+        void setAspectRatio(float aspectRatio);
     };
 }

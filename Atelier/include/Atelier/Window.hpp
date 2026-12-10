@@ -37,7 +37,7 @@ namespace Atelier
 
         void setScrollCallback(std::function<void(double, double)> cb);
 
-        void setMouseButtonCallback(std::function<void(double, double)> cb);
+        void setMouseButtonCallback(std::function<void(int, bool)> cb);
 
         int getWidth();
         int getHeight();
@@ -46,6 +46,10 @@ namespace Atelier
         void pollEvents();
         void swapBuffers();
         void requestClose();
+
+        double getTime();
+
+        void setCursorLocked(bool locked);
 
         GLFWwindow *getWindowHandle();
     };

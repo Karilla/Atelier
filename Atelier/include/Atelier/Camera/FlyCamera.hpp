@@ -9,26 +9,29 @@ namespace Atelier::Camera
     {
         Atelier::Graphics::Camera m_camera;
         // I do think its not that idiot to have it here because FlyController is made for debugging purpose
-        Atelier::Input::InputManager m_input;
+        Atelier::Input::InputManager &m_input;
 
         float m_yaw;
         float m_pitch;
 
-        glm::vec3 position;
+        const float SPEED = 2.5f;
+        const float MOUSE_SENSITIVITY = 0.1f;
+
+        glm::vec3 m_position;
 
     private:
-        void processInput();
+        void processInput(float deltaTime);
 
     public:
-        FlyCamera(float fov, float aspectRatio);
+        FlyCamera(float fov, float aspectRatio, Atelier::Input::InputManager &input);
         ~FlyCamera();
 
         FlyCamera(const FlyCamera &) = delete;
         FlyCamera &operator=(const FlyCamera &) = delete;
 
-        Atelier::Graphics::Camera
+        Atelier::Graphics::Camera &
         getCamera();
 
-        void update();
+        void update(float deltaTime);
     };
 }

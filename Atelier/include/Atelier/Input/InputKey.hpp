@@ -31,6 +31,7 @@ namespace Atelier::Input
         KEY_N = GLFW_KEY_N,
         KEY_M = GLFW_KEY_M,
         KEY_SPACE = GLFW_KEY_SPACE,
-        KEY_ESC = GLFW_KEY_ESCAPE
+        KEY_ESC = GLFW_KEY_ESCAPE,
+        KEY_CTRL_L = GLFW_KEY_LEFT_CONTROL,
     };
 }

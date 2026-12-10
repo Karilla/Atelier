@@ -15,6 +15,9 @@ namespace Atelier::OpenGL
         ElementBufferObject(const ElementBufferObject &) = delete;
         ElementBufferObject *operator=(const ElementBufferObject &) = delete;
 
+        ElementBufferObject(ElementBufferObject &&other) noexcept;
+        ElementBufferObject &operator=(ElementBufferObject &&other) noexcept;
+
         void bind();
         void unbind();
 

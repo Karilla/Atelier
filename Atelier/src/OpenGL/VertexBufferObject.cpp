@@ -1,5 +1,6 @@
 #include <Atelier/OpenGL/VertexBufferObject.hpp>
 #include <glad/glad.h>
+#include <utility>
 
 namespace Atelier::OpenGL
 {
@@ -9,6 +10,23 @@ namespace Atelier::OpenGL
         glGenBuffers(1, &m_uid);
         glBindBuffer(GL_ARRAY_BUFFER, m_uid);
         glBufferData(GL_ARRAY_BUFFER, m_size, data, GL_STATIC_DRAW);
+    }
+
+    VertexBufferObject::VertexBufferObject(VertexBufferObject &&other) noexcept : m_size{std::exchange(other.m_size, 0)},
+                                                                                  m_uid{std::exchange(other.m_uid, 0)}
+    {
+    }
+
+    VertexBufferObject &VertexBufferObject::operator=(VertexBufferObject &&other) noexcept
+    {
+        if (this != &other)
+        {
+            glDeleteBuffers(1, &m_uid);
+            m_size = std::exchange(other.m_size, 0);
+            m_uid = std::exchange(other.m_uid, 0);
+        }
+
+        return *this;
     }
 
     VertexBufferObject::~VertexBufferObject()
